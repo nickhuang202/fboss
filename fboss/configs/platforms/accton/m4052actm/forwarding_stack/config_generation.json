@@ -1,0 +1,32 @@
+{
+  "serviceToOptions": {
+    "AGENT": [
+      {
+        "profile": "DEFAULT",
+        "features": [
+          "srv6"
+        ]
+      },
+      {
+        "profile": "HW_TEST",
+        "features": [
+          "srv6"
+        ]
+      },
+      {
+        "profile": "BENCHMARK",
+        "asicConfigVariant": "benchmark",
+        "features": [
+          "srv6"
+        ]
+      },
+      {
+        "profile": "LINK_TEST",
+        "linkTopologyVariant": "link_test_default",
+        "features": [
+          "srv6"
+        ]
+      }
+    ]
+  }
+}

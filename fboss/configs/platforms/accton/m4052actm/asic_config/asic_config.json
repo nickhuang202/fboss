@@ -1,0 +1,125 @@
+{
+  "platform_name": "m4052actm",
+  "vendor": "broadcom",
+  "asic": "tomahawk5",
+  "num_ports_per_core": 1,
+  "defaults": {
+    "asic_config_params": {
+      "config_type": "YAML_CONFIG",
+      "exact_match": false,
+      "mmu_lossless": false,
+      "config_gen_type": "DEFAULT"
+    },
+    "port_config": {
+      "default_speed": 800000,
+      "speed_to_fec": {
+        "100000": "PC_FEC_RS544",
+        "200000": "PC_FEC_RS544_2XN",
+        "400000": "PC_FEC_RS544_2XN",
+        "800000": "PC_FEC_RS544_2XN"
+      },
+      "pc_port_overrides": {
+        "LINK_TRAINING": 0
+      }
+    },
+    "cpu_port": {
+      "speed": 10000,
+      "num_lanes": 1
+    },
+    "mgmt_port": {
+      "enabled": true,
+      "enable": 1,
+      "speed_variants": {
+        "100000": {
+          "num_lanes": 4,
+          "fec": "PC_FEC_RS528",
+          "pmd_firmware": {
+            "MEDIUM_TYPE_AUTO": 0,
+            "MEDIUM_TYPE": "PC_PHY_MEDIUM_BACKPLANE"
+          }
+        }
+      }
+    },
+    "mgmt_port_overrides": {
+      "logical_id": 118,
+      "physical_id": 513
+    },
+    "port_mapping_overrides": {
+      "num_logical_ports_per_datapath": 16
+    },
+    "tm_thd_config_defaults": {
+      "THRESHOLD_MODE": "LOSSY",
+      "SKIP_BUFFER_RESERVATION": 0
+    },
+    "platform_sai_overrides": {
+      "pktio_mode": 1,
+      "vlan_flooding_l2mc_num_reserved": 0,
+      "shared_block_mask_section": "uc_bc",
+      "skip_protocol_default_entries": 1,
+      "l3_alpm_hit_skip": 1,
+      "sai_feat_tail_timestamp": 1,
+      "l3_intf_vlan_split_egress": 1,
+      "sai_tunnel_support": "0x12",
+      "l3_ecmp_member_first_lkup_mem_size": 12288,
+      "l3_alpm_large_vrf_mode": 1,
+      "shared_srv6_tunnel": 1,
+      "ftem_mem_entries": 65536,
+      "flowtracker_enable": 1,
+      "flowtracker_hardware_learn_enable": 2,
+      "flowtracker_flexctr_alloc_enable": 1,
+      "flowtracker_max_flows": 131064
+    },
+    "features": {
+      "generate_dlb_config": true,
+      "generate_autoload_board_settings": true
+    },
+    "flex_counter_settings": {
+      "global_flexctr_ing_action_num_reserved": 20,
+      "global_flexctr_ing_pool_num_reserved": 6,
+      "global_flexctr_ing_op_profile_num_reserved": 20,
+      "global_flexctr_ing_group_num_reserved": 2,
+      "global_flexctr_egr_action_num_reserved": 8,
+      "global_flexctr_egr_pool_num_reserved": 4,
+      "global_flexctr_egr_op_profile_num_reserved": 10,
+      "global_flexctr_egr_group_num_reserved": 1
+    },
+    "preamble_file": "../../configs/platforms/accton/m4052actm/asic_config/m4052actm_preamble.yml",
+    "ctr_eflex_config": {},
+    "_comment_ctr_eflex_config": "empty on purpose: CTR_EFLEX_CONFIG comes only from the combined doc in m4052actm_preamble.yml; a standalone CTR_EFLEX_CONFIG doc hangs SAI 15.4.1 init"
+  },
+  "variants": {
+    "default": {
+      "asic_config_params": {
+        "config_gen_type": "DEFAULT"
+      }
+    },
+    "benchmark": {
+      "asic_config_params": {
+        "config_gen_type": "BENCHMARK"
+      }
+    },
+    "hw_test": {
+      "_comment": "config_gen_type is DEFAULT, not HW_TEST, on purpose: tomahawk5.json conditional hw_test_vxlan (config_gen_type == HW_TEST) sets sai_tunnel_support 0xa (no SRV6 bit) + 5 VXLAN/RIOT keys, which breaks SRv6 switch init on SAI 15.4.1 (DUT 172.16.50.16). config_gen_type has no other use in asic_config_v3; fboss2 does not read it.",
+      "asic_config_params": {
+        "config_gen_type": "DEFAULT"
+      },
+      "features": {
+        "enable_sai_managed_udf_groups": true,
+        "enable_uncached_port_stats": true
+      }
+    },
+    "link_test": {
+      "asic_config_params": {
+        "config_gen_type": "LINK_TEST"
+      },
+      "features": {
+        "enable_sai_managed_udf_groups": true,
+        "enable_uncached_port_stats": true
+      },
+      "platform_sai_overrides": {
+        "sai_stats_support": "0x80",
+        "l3_ecmp_member_first_lkup_mem_size": 16384
+      }
+    }
+  }
+}

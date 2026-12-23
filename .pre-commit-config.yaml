@@ -28,8 +28,10 @@ repos:
         # asic_config generated outputs are multi-document YAML with complex
         # mapping keys that PyYAML cannot load; they are generated artifacts.
         # The asic_config.yaml copies next to platform descriptors are the same
-        # files.
-        exclude: ^fboss/configs/platforms/[^/]+/[^/]+/(asic_config/generated/|(variants/[^/]+/)?platform_mapping/generated/asic_config\.yaml$)
+        # files. An asic_config preamble (platform asic_config.json
+        # preamble_file) is prepended verbatim to those outputs, so it has the
+        # same multi-document format.
+        exclude: ^fboss/configs/platforms/[^/]+/[^/]+/(asic_config/(generated/|[^/]+_preamble\.yml$)|(variants/[^/]+/)?platform_mapping/generated/asic_config\.yaml$)
       - id: check-json
       - id: check-merge-conflict
   - repo: https://github.com/astral-sh/ruff-pre-commit
